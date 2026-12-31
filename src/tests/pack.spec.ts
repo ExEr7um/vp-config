@@ -14,4 +14,12 @@ describe("definePackConfig", () => {
       minify: false,
     })
   })
+
+  it("переопределяет генератор типов", () => {
+    expect(definePackConfig({ dts: { generator: "tsc" } }).dts).toEqual({ generator: "tsc" })
+  })
+
+  it("отключает генерацию типов", () => {
+    expect(definePackConfig({ dts: false }).dts).toBe(false)
+  })
 })
