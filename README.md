@@ -253,7 +253,7 @@ tsrs не поддерживает компоненты Vue, а `dts.compilerOpt
 definePackConfig({ dts: { generator: "tsc", tsc: { vue: true } } })
 ```
 
-Типы генерируются, даже если в `package.json` нет поля `types`. Если они не нужны, например в расширении для VS Code, отключите их через `dts: false`.
+Типы генерируются, даже если в `package.json` нет поля `types`. Если они не нужны, их можно отключить через `dts: false`.
 
 Добавить команду для сборки в `package.json`:
 
