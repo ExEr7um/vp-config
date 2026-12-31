@@ -216,6 +216,12 @@ defineFmtConfig({ sortTailwindcss: { stylesheet: "./app/assets/css/main.css" } }
 defineCheckConfig({ lint: true })
 ```
 
+`vp check` может проверять и типы, но по умолчанию это отключено: tsrs не проверяет файлы `.vue` и не находит их импорты. Во Vue-проектах нужно использовать `vue-tsc` или `nuxt typecheck`, а в проектах без Vue проверку можно включить так:
+
+```ts
+defineLintConfig({ options: { typeAware: true, typeCheck: true } })
+```
+
 ### Проверка перед коммитом
 
 По умолчанию все файлы проверяются через `vp check --fix`. Пока линтинг остается за ESLint, файлы для него передаются глобом: они сначала исправляются ESLint, а потом проверяются через `vp check --fix`.

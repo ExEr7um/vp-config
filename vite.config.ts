@@ -11,7 +11,7 @@ import {
 export default defineConfig({
   check: defineCheckConfig(),
   fmt: defineFmtConfig(),
-  lint: defineLintConfig(),
+  lint: defineLintConfig({ options: { typeAware: true, typeCheck: true } }),
   pack: definePackConfig(),
   staged: defineStagedConfig({}, { eslint: "*.{js,mjs,ts,json,yml}" }),
 })
