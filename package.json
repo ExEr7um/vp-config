@@ -34,7 +34,7 @@
     "eslint:fix": "eslint --max-warnings=0 --fix",
     "prepare": "vp config",
     "test": "vp test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "vp check --no-fmt --no-lint"
   },
   "dependencies": {
     "defu": "^6.1.7",

@@ -7,6 +7,10 @@ describe("defineLintConfig", () => {
     expect(defineLintConfig()).toEqual(defaultLintConfig)
   })
 
+  it("не включает проверку типов, которая не поддерживает Vue", () => {
+    expect(defineLintConfig().options).toBeUndefined()
+  })
+
   it("дополняет правила", () => {
     expect(defineLintConfig({ rules: { "no-console": "error" } })).toEqual({
       ...defaultLintConfig,
