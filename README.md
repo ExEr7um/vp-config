@@ -238,7 +238,7 @@ defineStagedConfig({ "*.ts": "vp test related --run" })
 
 ### Сборка библиотек
 
-`definePackConfig` включает минификацию в `vp pack`. Остальные параметры остаются по умолчанию tsdown: ESM, очистка `dist` перед сборкой и генерация `.d.mts`, если в `package.json` есть поле `types`.
+`definePackConfig` включает минификацию в `vp pack` и генерацию `.d.mts` через [tsrs](https://github.com/oxc-project/tsrs), который устанавливается вместе с Vite Plus. Остальные параметры остаются по умолчанию tsdown: ESM и очистка `dist` перед сборкой.
 
 ```ts
 import { definePackConfig } from "@exer7um/vp-config"
@@ -246,6 +246,14 @@ import { defineConfig } from "vite-plus"
 
 export default defineConfig({ pack: definePackConfig({ entry: ["index.ts"] }) })
 ```
+
+tsrs не поддерживает компоненты Vue, а `dts.compilerOptions` и `dts.tsconfigRaw` игнорирует и берет параметры только из `tsconfig.json`. Если они нужны, установите `typescript` и верните генератор `tsc`:
+
+```ts
+definePackConfig({ dts: { generator: "tsc", tsc: { vue: true } } })
+```
+
+Типы генерируются, даже если в `package.json` нет поля `types`. Если они не нужны, их можно отключить через `dts: false`.
 
 Добавить команду для сборки в `package.json`:
 
